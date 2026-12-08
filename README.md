@@ -3,7 +3,7 @@ Aluno(a): Riquelmy Borges Galvão
 **Turma:** G11662  
 **Disciplina:** Desenvolvimento Android (Aula 5 — SQLite e DAO)
 
----
+
 
 ## Objetivo
 Substituir o repositório em memória da atividade anterior por um banco de dados local **SQLite** acessado por meio do padrão **DAO**, garantindo que os clientes cadastrados permaneçam salvos mesmo após girar a tela ou fechar completamente o aplicativo.
@@ -12,17 +12,17 @@ Substituir o repositório em memória da atividade anterior por um banco de dado
 
 ### Banco de Dados (`DbHelper`)
 - Classe estendendo `SQLiteOpenHelper` com nome do banco e versão definidos.
-- Criação da tabela no método `onCreate` com chave primária `id INTEGER PRIMARY KEY AUTOINCREMENT` e colunas correspondentes aos atributos do modelo `Cliente` (`nome` e `telefone`)[cite: 10].
-- Implementação do método `onUpgrade` para controle de versão do esquema[cite: 10].
+- Criação da tabela no método `onCreate` com chave primária `id INTEGER PRIMARY KEY AUTOINCREMENT` e colunas correspondentes aos atributos do modelo `Cliente` (`nome` e `telefone`).
+- Implementação do método `onUpgrade` para controle de versão do esquema.
 
 ### Camada de Acesso a Dados (`ClienteDao`)
-- Métodos `adicionar` e `listar` mantendo as assinaturas originais do repositório[cite: 10].
-- Inserção segura utilizando `ContentValues` e `insert`, sem concatenação de texto digitado pelo usuário em comandos SQL[cite: 10].
-- Consulta utilizando `rawQuery` e `Cursor`, retornando uma `List<Cliente>` ordenada alfabeticamente e fechando o `Cursor` e o banco após o uso[cite: 10].
+- Métodos `adicionar` e `listar` mantendo as assinaturas originais do repositório.
+- Inserção segura utilizando `ContentValues` e `insert`, sem concatenação de texto digitado pelo usuário em comandos SQL.
+- Consulta utilizando `rawQuery` e `Cursor`, retornando uma `List<Cliente>` ordenada alfabeticamente e fechando o `Cursor` e o banco após o uso.
 
 ### Interface e Validação
-- `MainActivity` integrada ao `ClienteDao` e exibindo os registros dinamicamente via `RecyclerView` e `ClienteAdapter`[cite: 10].
-- Validação de entrada mantida com `ClienteValidador` e `DadosInvalidosException`[cite: 10].
+- `MainActivity` integrada ao `ClienteDao` e exibindo os registros dinamicamente via `RecyclerView` e `ClienteAdapter`.
+- Validação de entrada mantida com `ClienteValidador` e `DadosInvalidosException`.
 
 ---
 
